@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>image</title>
+</head>
+<body>
+    <!-- la etiqueta <img> no lleva cierre -->
+     <img src="img/fondo.png" alt="fondo de pantalla de una chica anime" title="fondo re piola">
+
+    <!-- el src="se usa para buscar la ruta de la img" y el alt="describe a la img" y el title="hace que al poner el cursor arriba de la img se ve lo que tiene escrito el title " -->
+
+    <img src="foto.jpg">                          <!-- relativa, misma carpeta -->
+    <img src="./assets/imagenes/foto.jpg">        <!-- relativa, subcarpeta -->
+    <img src="https://sitio.com/foto.jpg">        <!-- absoluta, imagen externa -->
+        <!-- ---------------- -->
+    <!-- loading="lazy" — carga diferida, estándar nativo del navegador -->
+     <img src="proyecto-3.jpg" alt="aca describo algo..." loading="lazy">
+
+    <!--Esto le dice al navegador: "no cargues esta imagen hasta que el usuario esté por llegar a verla haciendo scroll". -->
+        <!-- ---------------- -->
+
+    <img src="hero.jpg" alt="..." fetchpriority="high">
+
+    <!-- que le dice al navegador "esta imagen es crítica, cargala ya, antes que las demás". -->
+
+        <!-- ---------------- -->
+
+    <!-- Formatos modernos: <picture> para responsive de verdad
+    Esto es lo que reemplaza la práctica vieja de servir una sola imagen gigante y "achicarla" con CSS: -->
+    <picture>
+      <source srcset="foto-grande.webp" media="(min-width: 800px)">
+      <source srcset="foto-chica.webp" media="(max-width: 799px)">
+      <img src="foto-chica.jpg" alt="Descripción" loading="lazy">
+    </picture>
+    <!-- El navegador elige qué imagen descargar según el tamaño de pantalla — evita que un celular descargue una imagen de escritorio de 3MB innecesariamente. <img> adentro es el fallback obligatorio para navegadores viejos que no soportan <picture>.
+    Hace 5 años, todo era .jpg o .png. Hoy, WebP es el formato recomendado por defecto: mismo nivel de calidad visual, 25-35% menos peso de archivo. -->
+    
+        <!-- ---------------- -->
+
+</body>
+</html>

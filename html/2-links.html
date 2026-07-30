@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>links</title>
+</head>
+<body>
+<!-- <a> — Links (anchor) -->
+
+<!-- Es el elemento que crea un hipervínculo. Todo el poder de la web ("hipertexto") nace de esta etiqueta. -->
+
+    <a href="https://google.com">Ir a Google</a>
+
+<!-- href (hypertext reference) es el atributo obligatorio — sin él, el <a> no lleva a ningún lado y ni siquiera se ve como link clickeable por default. -->
+
+<!-- Los 4 tipos de href que vas a usar siempre -->
+<!-- 1. Link externo (otra página web) -->
+
+    <a href="https://github.com">Mi GitHub</a>
+
+
+<!-- 2. Link interno / ancla (misma página, otra sección) -->
+
+    <a href="#proyectos">Ver proyectos</a>
+
+<!-- El #proyectos apunta a un elemento que tenga id="proyectos" en algún lugar de la página. El navegador hace scroll automático hasta ahí. -->
+
+<!-- 3. Link relativo (otra página de tu mismo proyecto) -->
+    <a href="0-encabezados-y-parrafos.html">Encabezados y parrafos</a>
+    <a href="1-listas.html">Que es una lista?</a>
+
+
+<!-- 4. Email o teléfono (acciones especiales) -->
+    <a href="mailto:tu@email.com">Escribime</a>
+    <a href="tel:+5491122334455">Llamame</a>
+
+<!-- mailto: abre el cliente de correo del usuario con el destinatario precargado. tel: es útil sobre todo en mobile, donde toca directo el número para llamar. -->
+
+
+
+<!-- Atributos importantes (acá sí hay varios que importan de verdad) -->
+<!-- target="_blank" — abrir en pestaña nueva -->
+
+    <a href="https://github.com" target="_blank">Mi GitHub</a>
+
+<!-- Práctica de seguridad obligatoria en 2026: cuando usás target="_blank", siempre acompañalo con rel="noopener noreferrer": -->
+
+    <a href="https://sitio-externo.com" target="_blank" rel="noopener noreferrer">Link</a>
+
+<!-- Por qué esto no es opcional: sin rel="noopener", la página nueva que abrís tiene acceso parcial vía JavaScript (window.opener) a la pestaña original tuya — esto se llama tabnabbing, y es una vulnerabilidad real que un atacante puede explotar para redirigir tu pestaña original a un sitio de phishing mientras vos mirás la pestaña nueva. Si te interesa ciberseguridad, este es un dato para que te quede grabado: es una de esas cosas que un dev júnior no sabe y un dev senior corrige en cada code review. -->
+
+<!-- download — forzar descarga en vez de navegar -->
+    <a href="cv.pdf" download>Descargar mi CV</a>
+
+<!-- rel="nofollow" — SEO (le dice a Google "no sigas este link para rankear")
+Se usa más en sitios con contenido de terceros -->
+
+
+</body>
+</html>

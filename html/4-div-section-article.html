@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>div-section-article</title>  
+</head>
+<body>
+    <!-- <div> vs <section> vs <article>
+        Esta es probablemente la decisión semántica que más dudas genera, así que vamos con un framework de decisión claro, no solo definiciones sueltas. -->
+    
+    <!-- div - contenedor sin significado
+        es un contenedor sin significado, No comunica nada al navegador, a Google, ni a un lector de pantalla. Es "una caja". Se usa exclusivamente para agrupar visualmente cuando ninguna etiqueta semántica tiene sentido — típicamente para layout con CSS Grid/Flexbox. 
+    -->
+    
+    <div class="cuadrado-1">
+        <!-- este div lo podemos usarlo para hacer cosas en css y la class (clase) o el id que le pongamos es para poder identificarlo mas adelante y trabajar con el -->
+    </div>
+
+        <!-- --------------- -->
+
+    <!-- <section> - agrupación temática con un título
+        Regla práctica que zanja la duda casi siempre: si el bloque de contenido tendría sentido en el índice/tabla de contenidos de la página (como los capítulos de un libro), es <section>. Casi siempre lleva un <h2> o <h3> adentro que la titula.
+        Dato técnico importante: el estándar HTML dice que un <section> debería tener un heading (h1-h6) adentro. Si no tiene un título, probablemente lo que necesitás es un <div>, no un <section>. Esto es algo que herramientas de auditoría de accesibilidad (como Lighthouse) marcan como warning si lo hacés mal.
+    -->
+    <section>
+      <h2>Proyectos</h2>
+      <p>...</p>
+    </section>
+
+        <!-- --------------- -->
+        
+    <!-- <article> - contenido independiente y autocontenido
+        El test real para saber si es <article>: ¿este contenido tendría sentido si lo sacás de la página y lo pegas en otro lado (un feed RSS, una app de noticias, compartido en redes)? Si sí, es <article>.
+
+        Ejemplos típicos: un post de blog, una noticia, un comentario de usuario, una tarjeta de producto/proyecto
+    -->
+    
+    <article>
+      <h3>Proyecto: Analizador de logs</h3>
+      <p>Descripción...</p>
+    </article>
+
+         <!-- --------------- -->
+
+    <section id="proyectos">          <!-- sección temática: "Proyectos" -->
+      <h2>Proyectos</h2>
+        
+      <article class="card">          <!-- unidad independiente: un proyecto -->
+        <h3>Proyecto 1</h3>
+        <p>...</p>
+      </article>
+
+      <article class="card">
+        <h3>Proyecto 2</h3>
+        <p>...</p>
+      </article>
+    </section>
+
+    <!-- <article> puede ir dentro de <section>, y viceversa también es válido — no hay una jerarquía obligatoria entre ellos, depende del contenido real. -->
+
+    <!-- Regla mnemotécnica para que te quede grabada:
+
+        <div> → "es una caja, sin significado, solo para maquetar"
+        <section> → "es un capítulo de la página, tiene un título"
+        <article> → "sería noticia si la sacaran del diario" 
+    -->
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>header-nav-footer</title>
+</head>
+<body>
+    <!-- <header> — encabezado (de la página O de una sección) -->
+    <header>
+      <h1>Rodolfo</h1>
+      <nav>...</nav>
+    </header>
+
+    <!-- El error de concepto más común: pensar que <header> es "la barra de arriba de toda la página" únicamente. En realidad, <header> significa "el encabezado de lo que lo contiene" — puede repetirse varias veces en la misma página. -->
+    <body>
+        <header>                    <!-- encabezado de TODA la página -->
+          <h1>Macarena</h1>
+        </header>
+    
+        <article>
+          <header>                  <!-- encabezado de ESTE artículo -->
+            <h2>Título del proyecto</h2>
+            <p>Publicado el 20/07/2026</p>
+          </header>
+          <p>Contenido del proyecto...</p>
+        </article>
+    </body>
+    <!-- Regla práctica: normalmente contiene título + info introductoria/de identificación (logo, navegación, fecha, autor). No es "todo lo que va arriba visualmente" — es semánticamente "la intro de este bloque". -->
+
+
+        <!-- ------------------------------------ -->
+
+
+    <!-- <nav> — navegación -->
+    <nav>
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <!-- Regla clave que mucha gente rompe: <nav> es para bloques de navegación principales — el menú del sitio, un índice de contenidos, paginación ("página 1, 2, 3"). No es para cualquier grupo de links.
+
+    Dato de accesibilidad real: si tenés más de un <nav> en la página (ej: menú principal + un índice lateral), tenés que diferenciarlos con aria-label, porque un lector de pantalla los anuncia genéricamente como "navegación" y el usuario no sabría cuál es cuál: -->
+    <nav aria-label="Principal">...</nav>
+    <nav aria-label="Redes sociales">...</nav>
+
+
+        <!-- ------------------------------------ -->
+
+
+    <!-- <footer> — pie de página (de la página O de una sección) -->
+    <footer>
+      <p>&copy; 2026 Daniel/p>
+    </footer>
+    <!-- Mismo caso que <header>: no es exclusivo del final de la página completa, también puede cerrar un <article> o <section>: -->
+    <article>
+      <header><h3>Proyecto 1</h3></header>
+      <p>Descripción...</p>
+      <footer>
+        <a href="...">Ver código</a>
+        <a href="...">Ver demo</a>
+      </footer>
+    </article>
+    <!-- Contenido típico de un <footer>: información de copyright, links secundarios, datos de contacto, autor — información de cierre, no el contenido principal. -->
+    
+    
+        <!-- ------------------------------------ -->
+
+
+    <!-- aplicado en un portfolio real -->
+
+     <body>
+      <header>                          <!-- encabezado de TODA la página -->
+        <h1>Marcelo</h1>
+        <nav aria-label="Principal">    <!-- navegación principal del sitio -->
+          <ul>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>                            <!-- contenido principal -->
+        <section id="proyectos">...</section>
+        <section id="contacto">...</section>
+      </main>
+
+      <footer>                          <!-- pie de TODA la página -->
+        <p>&copy; 2026 Marcelo</p>
+      </footer>
+    </body>
+
+    <!-- aparece <main> acá, que todavía no vimos explícitamente. Regla rápida: <main> va una sola vez por página, envuelve el contenido central (todo menos header/footer/nav), y mejora muchísimo la accesibilidad porque los lectores de pantalla tienen un atajo de teclado para "saltar directo al contenido principal", ignorando el menú repetitivo. -->
+    <!-- Comparación rápida para que quede grabado:
+
+            Etiqueta	    Se repite en la página?	            Qué contiene
+
+            <header>	    Sí (página y/o secciones)	          Intro, título, nav
+            <nav>	        Sí, si hay varios menús	            Links de navegación real
+            <main>	      No, uno solo por página	            El contenido central 
+            <footer>	    Sí (página y/o secciones)	          Cierre, copyright, links secundarios 
+    -->
+
+</body>
+</html>

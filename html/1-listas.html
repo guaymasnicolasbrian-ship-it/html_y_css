@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>listas</title>
+</head>
+<body>
+<!-- tenemos 2 listas, las ordered list y las unordered list, cada una tiene que contener dentro su elemento li (list item - elemento de lista) -->
+
+<!-- listas ordenadas (ol - ordered list)-->
+    <ol>
+        <li>aceite y huevo</li>
+        <li>batir</li>
+        <li>agregar 500ml de leche</li>
+        <li>agregar la harina</li>
+        <li>luego de mezclar llevar al horno a 145°</li>
+    </ol>
+    
+<!-- tiene dos atributos -->
+    <ol start="5">        <!-- empieza a contar desde 5 -->
+        <li>Quinto ítem</li>
+    </ol>
+
+    <ol reversed>         <!-- cuenta al revés: 3, 2, 1 -->
+      <li>Tercero</li>
+      <li>Segundo</li>
+      <li>Primero</li>
+    </ol>
+
+
+
+<!-- listas desordenadas (ul - unordered list)-->
+    <ul>
+        <li>cebolla</li>
+        <li>banana</li>
+        <li>zanahoria</li>
+        <li>cocos</li>
+        <li>coke-cola</li>
+    </ul>
+
+
+
+
+<!-- 
+<li> — cada ítem de la lista
+
+Regla estructural obligatoria: <li> solo puede ir dentro de <ul> u <ol> (o <menu>, poco usado). No es una etiqueta que uses suelta. Si escribís un <li> fuera de una lista, el HTML es inválido — el navegador lo va a "arreglar" solo poniéndolo donde puede, pero es un error real que un linter te va a marcar.
+
+Atributos (mas adelante lo van a entender mejor)
+<ul>, <ol>, <li> no tienen atributos exclusivos obligatorios — aceptan los globales (class, id, data-*).    
+
+-->
+
+
+<!-- li tiene el atributo value solo dentro del ol -->
+    <ol>
+        <li>Uno</li>
+        <li value="10">Ahora salta a diez</li>
+        <li>Once (sigue desde ahí)</li>
+    </ol>
+<!-- 
+En la práctica real, casi nunca vas a usar start, reversed o value — son casos de nicho. Lo que sí usás todo el tiempo es <ul> para agrupar cosas visualmente (menús de navegación, listas de skills, tarjetas), y de hecho...
+
+Dato clave de la industria 2026: <ul> para menús de navegación  
+-->
+    <nav>
+        <ul>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+
+</body>
+</html>

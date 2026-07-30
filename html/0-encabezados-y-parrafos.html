@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encabezados y parrafos</title>  <!-- aca va el titulo de la pagina, esa parte peque-->
+</head>
+<body>
+    <!-- <h1> a <h6> — Encabezados
+        Son 6 niveles de jerarquía, del más importante (h1) al menos importante (h6). No representan tamaño de letra — representan importancia estructural. El tamaño visual se controla con CSS. -->
+
+    <h1>Título principal de la página</h1>
+    <h2>Sección importante</h2>
+    <h3>Sub-sección</h3>
+    <h4>Sub-sub-sección</h4>
+    <h5>Raramente usado</h5>
+    <h6>Casi nunca usado</h6>
+
+    <!-- La regla que importa en 2026 (y no cambió, sigue siendo estándar)
+    Un solo <h1> por página. Es el título general de todo el documento — como el título de un libro. Si tenes varias secciones, cada una arranca con <h2>, y si esa sección tiene subdivisiones, usas <h3> adentro, así en cascada. -->
+
+    <h1>Portfolio</h1>
+
+        <h2>Proyectos</h2>
+            <h3>Proyecto 1</h3>
+            <h3>Proyecto 2</h3>
+
+        <h2>Sobre mí</h2>
+    <!-- Por qué importa tanto esto (más allá de "se ve prolijo"): Google usa esta jerarquía para entender de qué trata tu página (SEO), y los lectores de pantalla generan un "índice navegable" de la página basado en estos niveles — un usuario ciego puede saltar directo de h2 en h2 sin escuchar todo el contenido. Si salteás niveles (pasas de h1 a h4 directo) o usás varios h1, rompés esa navegación. Esto es evaluado en cualquier auditoría de accesibilidad real.
+    Error común: elegir el nivel de encabezado según qué tamaño de letra querés, en vez de según la jerarquía real. Eso se soluciona con CSS (font-size), nunca eligiendo mal la etiqueta. -->
+
+
+    <!-- <p> — Párrafos
+    Un bloque de texto. Así de simple. -->
+    <p>este es un parrafo de texto normal</p>
+    <!--
+    Lo que sí importa saber
+
+    El navegador agrega automáticamente un espacio (margin) arriba y abajo de cada <p> — vas a necesitar resetear eso en CSS casi siempre (margin: 0 en el reset, como hicimos en tu style.css).
+
+    Error común: usar múltiples <br> (salto de línea) para simular separación entre párrafos, en vez de usar <p> separados. Eso es una práctica vieja y mala — cada idea/párrafo va en su propio <p>, y el espaciado entre ellos se controla con CSS (margin), no con saltos de línea manuales.
+    -->
+</body>
+</html>

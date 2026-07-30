@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <!-- Formularios: <form>, <input>, <label>, <button>
+        Es el bloque más grande que vimos hasta ahora porque tiene más piezas moviéndose. Vamos por partes.
+-->
+
+    <!-- <form> - el contenedor de todo -->
+    <form action="/enviar" method="post"> <!-- action="a dónde se envían los datos (una URL, un endpoint de backend)", method="cómo se envían — GET (los datos van en la URL, visibles, para búsquedas) o POST (los datos van en el body de la petición, no visibles, para formularios con info sensible o que modifican algo)"-->
+        ...
+    </form>
+
+
+
+
+
+    <!-- <input> — el campo que el usuario completa
+        Es una etiqueta vacía (como <img>), y el atributo type es el que define qué tipo de dato pide y qué validación/teclado usa el navegador,el name y el placeholder es el texto por defecto que queremos que se vea -->
+    <input type="text" name="username" placeholder="Tu nombre">
+    <input type="email" name="email" placeholder="tu@email.com">
+    <input type="tel" name="telefono" placeholder="+54 9 11...">
+    <input type="number" name="edad">
+    <input type="password" name="clave">
+    <input type="file">
+    <input type="date">
+    <input type="checkbox" name="acepto">
+    <input type="radio" name="opcion" value="a">
+
+
+
+
+
+    <!-- tributos de validacion nativos -->
+    <input type="email" name="email" required> <!-- el required dice que el campo es obligatorio -->
+    <input type="text" name="nombre" required minlength="2" maxlength="50"> <!-- el min y max length son los caracteres requeridos, un min de 2 y un max de 50 -->
+
+
+
+
+
+    <!-- <label> — el texto que describe el campo (obligatorio en la práctica real) -->
+    <label for="nombre">Tu nombre</label>
+    <input type="text" id="nombre" name="username">
+    <!-- Esto no es opcional en 2026, es requisito de accesibilidad. El for del <label> tiene que coincidir con el id del <input> — esa conexión hace dos cosas:
+    - Un lector de pantalla anuncia "campo: Tu nombre" en vez de solo "campo de texto vacío"
+    - Al hacer click en el texto del label, el foco salta al input automáticamente -->
+
+
+
+
+
+    <!-- <textarea> — texto largo (mensajes, comentarios) -->
+    <label for="mensaje">Tu mensaje</label>
+    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+    <!--no es autocerrable como <input> — tiene apertura y cierre, y el contenido inicial (si hay) va adentro. -->
+
+
+
+
+
+    <!-- <select> — menú desplegable -->
+    <label for="asunto">Asunto</label>
+    <select id="asunto" name="asunto">
+      <option value="trabajo">Propuesta de trabajo</option>
+      <option value="consulta">Consulta</option>
+      <option value="otro">Otro</option>
+    </select>
+    <!-- el value=" es el valor que le damos por defecto por asi decirlo, también se puede utilizar en los inputs, es como un autocompleted por defecto " -->
+
+
+    
+
+
+    <!-- <button> — el que envía (o hace otras cosas) -->
+    <button type="submit">Enviar</button>
+    <!-- Esto es fundamental y genera bugs reales cuando se ignora: <button> tiene 3 valores posibles de type, y si no pones ninguno, el default es submit: -->
+    <button type="submit">Envía el formulario</button>
+    <button type="reset">Borra todos los campos</button>
+    <button type="button">No hace nada solo — necesita JS enganchado</button>
+
+
+
+
+
+    <!-- ejemplo real de todo -->
+    <form action="DATA_BASE_MIA" method="post">
+      <div class="form__group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="50">
+      </div>
+
+      <div class="form__group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form__group">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+      </div>
+
+      <button type="submit">Enviar mensaje</button>
+    </form>
+
+</body>
+</html>
