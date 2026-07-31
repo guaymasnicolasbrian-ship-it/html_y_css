@@ -1,0 +1,23 @@
+/* hay varias formas de seleccionar un elemento */
+
+/* etiqueta */
+li{
+    color: red;
+}
+
+/* clase (el que mas vamos a usar)*/
+
+.li-diferente{
+    color: blue; 
+}
+
+/* id */
+#raro{
+    color: greenyellow;
+}
+
+/* el universal */
+*{
+    font-size: 1.2em;
+}
+
